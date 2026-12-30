@@ -1,0 +1,19 @@
+{
+  "claude": {
+    "runner": "claude",
+    "model": "sonnet",
+    "workers": 2
+  },
+  "codex": {
+    "runner": "claude",
+    "model": "sonnet",
+    "workers": 2,
+    "cross_route": true
+  },
+  "kimi": {
+    "runner": "claude",
+    "model": "sonnet",
+    "workers": 2,
+    "cross_route": true
+  }
+}

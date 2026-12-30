@@ -1,0 +1,26 @@
+# Runtime data (never commit transcripts, databases, or logs)
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+/raw-archive/
+/inbox/
+/digest/
+/logs/
+/.distill-cwd/
+
+# Python build & test artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+.env

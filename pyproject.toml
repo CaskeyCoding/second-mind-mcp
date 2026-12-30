@@ -1,0 +1,64 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "second-mind-mcp"
+version = "0.1.0"
+description = "Local-first persistent memory for coding agent transcripts with secret redaction, deterministic conflict resolution, prefix-cache-safe digests, and a read-only stdio MCP server."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [{ name = "Eric Caskey" }]
+keywords = [
+    "mcp",
+    "model-context-protocol",
+    "claude-code",
+    "codex",
+    "kimi",
+    "memory",
+    "sqlite",
+    "fts5",
+    "developer-tools",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.urls]
+Homepage = "https://github.com/CaskeyCoding/second-mind-mcp"
+Repository = "https://github.com/CaskeyCoding/second-mind-mcp"
+Issues = "https://github.com/CaskeyCoding/second-mind-mcp/issues"
+
+[project.scripts]
+second-mind-mcp = "second_mind.mcp_server:main"
+second-mind-ingest = "second_mind.ingest:main"
+second-mind-distill = "second_mind.distill:main"
+sm-note = "second_mind.note:main"
+second-mind-digest = "second_mind.digest:main"
+second-mind-drain = "second_mind.drain:main"
+second-mind-roi = "second_mind.roi:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+second_mind = ["prompts/*.txt", "prompts/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

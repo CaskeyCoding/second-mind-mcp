@@ -1,0 +1,3 @@
+{"type":"user","uuid":"u-1","timestamp":"2026-10-25T10:00:00Z","cwd":"/home/dev/acme-api","sessionId":"session-001","message":{"role":"user","content":"We decided to use SQLite WAL mode for acme-api caching."}}
+{"type":"assistant","uuid":"a-1","timestamp":"2026-10-25T10:01:00Z","message":{"role":"assistant","content":[{"type":"text","text":"SQLite WAL mode enabled. Next step: add connection pooling tests."}]}}
+{"type":"summary","uuid":"s-1","timestamp":"2026-10-25T10:02:00Z","summary":"Enabled SQLite WAL mode for acme-api"}

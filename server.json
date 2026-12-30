@@ -1,0 +1,42 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "name": "io.github.CaskeyCoding/second-mind-mcp",
+  "title": "Second Mind MCP",
+  "description": "Local-first persistent memory for Claude Code, Codex CLI, and Kimi Code CLI transcripts. Read-only SQLite + FTS5 recall over stdio with secret redaction and MMR result diversification.",
+  "repository": {
+    "url": "https://github.com/CaskeyCoding/second-mind-mcp",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "second-mind-mcp",
+      "version": "0.1.0",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "SECOND_MIND_HOME",
+          "description": "Base directory for SQLite database, archived transcripts, inbox notes, digests, and telemetry logs (defaults to ~/.second-mind).",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "SECOND_MIND_DB",
+          "description": "Explicit path to the SQLite database file (defaults to $SECOND_MIND_HOME/second-mind.db).",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "SM_TELEMETRY_LOG",
+          "description": "Optional override path for privacy-safe recall ROI telemetry JSONL (defaults to $SECOND_MIND_HOME/logs/recall-telemetry.jsonl).",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
+    }
+  ]
+}
