@@ -1,5 +1,8 @@
 # second-mind-mcp
 
+[![CI](https://github.com/CaskeyCoding/second-mind-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/CaskeyCoding/second-mind-mcp/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 **Local-first persistent memory for coding agent transcripts — before 30-day cleanup deletes them.**
 
 Claude Code deletes local session transcripts after 30 days by default (`cleanupPeriodDays`). Codex CLI and Kimi Code CLI scatter session logs across separate directories. When those transcripts disappear, every architecture decision, open loop, constraint, and hard-won debugging fix disappears with them.
