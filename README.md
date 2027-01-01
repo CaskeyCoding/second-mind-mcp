@@ -2,6 +2,8 @@
 
 [![CI](https://github.com/CaskeyCoding/second-mind-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/CaskeyCoding/second-mind-mcp/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-caskeycoding-second-mind-mcp-95e4e97f/badge.svg)](https://www.tensorblock.co/mcp/servers/github-caskeycoding-second-mind-mcp-95e4e97f)
+
 
 **Local-first persistent memory for coding agent transcripts — before 30-day cleanup deletes them.**
 
