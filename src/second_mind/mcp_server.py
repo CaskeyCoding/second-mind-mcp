@@ -294,10 +294,18 @@ class MCPServer:
         return 0
 
 
+HELP_EPILOG = (
+    "Docs and updates: https://github.com/CaskeyCoding/second-mind-mcp "
+    "(star on GitHub to bookmark releases)"
+)
+
+
 def build_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(
         prog="second-mind-mcp",
         description="Read-only stdio MCP server for Second Mind local memory.",
+        epilog=HELP_EPILOG,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     ap.add_argument(
         "--db",
