@@ -6,7 +6,7 @@ import os
 import subprocess
 import sys
 
-from second_mind import ingest, note, query, schema
+from second_mind import ingest, mcp_server, note, query, schema
 
 
 def _rpc(proc: subprocess.Popen, payload: dict) -> dict:
@@ -187,3 +187,64 @@ def test_bounded_body_enforces_byte_cap():
     out = query.bounded_body({"results": items}, "results", max_bytes=1024)
     assert out["truncated"] is True
     assert len(json.dumps(out).encode("utf-8")) <= 1024
+
+
+def test_cli_help_epilog_and_stdio_zero_non_protocol_bytes(tmp_path, fixtures_archive):
+    env = dict(os.environ)
+    env["COLUMNS"] = "80"
+    help_proc = subprocess.run(
+        [sys.executable, "-m", "second_mind.mcp_server", "--help"],
+        capture_output=True,
+        text=True,
+        env=env,
+        timeout=10,
+    )
+    assert help_proc.returncode == 0
+    assert help_proc.stderr == ""
+    assert mcp_server.HELP_EPILOG in help_proc.stdout.splitlines()
+
+    db = tmp_path / "mcp-bytes.db"
+    tlog = tmp_path / "telemetry-bytes.jsonl"
+    ingest.ingest(db, fixtures_archive)
+
+    stdio_env = dict(os.environ)
+    stdio_env["SECOND_MIND_DB"] = str(db)
+    stdio_env["SM_TELEMETRY_LOG"] = str(tlog)
+    requests = [
+        {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "method": "initialize",
+            "params": {
+                "protocolVersion": "2024-11-05",
+                "capabilities": {},
+                "clientInfo": {"name": "pytest", "version": "1.0"},
+            },
+        },
+        {"jsonrpc": "2.0", "method": "notifications/initialized"},
+        {"jsonrpc": "2.0", "id": 2, "method": "tools/list", "params": {}},
+        {
+            "jsonrpc": "2.0",
+            "id": 3,
+            "method": "tools/call",
+            "params": {"name": "sm_recent", "arguments": {"days": 7}},
+        },
+    ]
+    payload = ("\n".join(json.dumps(r) for r in requests) + "\n").encode("utf-8")
+    proc = subprocess.run(
+        [sys.executable, "-m", "second_mind.mcp_server", "--db", str(db), "--telemetry-log", str(tlog)],
+        input=payload,
+        capture_output=True,
+        env=stdio_env,
+        timeout=10,
+    )
+    assert proc.returncode == 0
+    assert proc.stderr == b""
+    assert b"Docs and updates" not in proc.stdout
+    raw_lines = proc.stdout.splitlines(keepends=True)
+    assert len(raw_lines) == 3
+    parsed = [json.loads(line.decode("utf-8")) for line in raw_lines]
+    assert [msg["id"] for msg in parsed] == [1, 2, 3]
+    assert all(msg.get("jsonrpc") == "2.0" for msg in parsed)
+    rebuilt = b"".join(line for line in raw_lines)
+    assert proc.stdout == rebuilt

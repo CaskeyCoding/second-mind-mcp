@@ -1,13 +1,19 @@
 # second-mind-mcp
 
 [![CI](https://github.com/CaskeyCoding/second-mind-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/CaskeyCoding/second-mind-mcp/actions/workflows/ci.yml)
+[![Release: v0.1.0](https://img.shields.io/github/v/release/CaskeyCoding/second-mind-mcp)](https://github.com/CaskeyCoding/second-mind-mcp/releases/tag/v0.1.0)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Glama MCP](https://glama.ai/mcp/servers/CaskeyCoding/second-mind-mcp/badges/score.svg)](https://glama.ai/mcp/servers/CaskeyCoding/second-mind-mcp)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-caskeycoding-second-mind-mcp-95e4e97f/badge.svg)](https://www.tensorblock.co/mcp/servers/github-caskeycoding-second-mind-mcp-95e4e97f)
 
-**Local-first persistent memory for coding agent transcripts — before 30-day cleanup deletes them.**
+**Local-first persistent memory for coding agent transcripts, before 30-day cleanup deletes them.**
 
 Claude Code deletes local session transcripts after 30 days by default (`cleanupPeriodDays`). Codex CLI and Kimi Code CLI scatter session logs across separate directories. When those transcripts disappear, every architecture decision, open loop, constraint, and hard-won debugging fix disappears with them.
 
 **`second-mind-mcp`** archives transcripts locally across **Claude Code**, **Codex CLI**, and **Kimi Code CLI**, scrubs secrets and PII *before* anything hits SQLite, distills conversations into structured facts/decisions/open loops/entities with deterministic conflict resolution, generates prefix-cache-safe recall digests, and exposes a **read-only stdio MCP server** with zero external runtime dependencies.
+
+- **MCP overview:** [caskeycoding.com/mcp](https://caskeycoding.com/mcp)
+- **Solo-fleet engineering guide:** [caskeycoding.com/guides/solo-fleet](https://caskeycoding.com/guides/solo-fleet)
 
 ---
 
@@ -102,6 +108,8 @@ args = ["second-mind-mcp"]
 
 > **Installing from GitHub before PyPI publication:** replace `"args": ["second-mind-mcp"]` with `"args": ["--from", "git+https://github.com/CaskeyCoding/second-mind-mcp", "second-mind-mcp"]`, or install locally with `pip install .`.
 
+If this server is useful in your agent workflow, star [CaskeyCoding/second-mind-mcp](https://github.com/CaskeyCoding/second-mind-mcp) on GitHub to bookmark updates.
+
 ---
 
 ## MCP Tools (Read-Only)
@@ -157,7 +165,7 @@ Injecting timestamps like `2026-10-27T14:22:09Z` or relative ages like `5m ago` 
 `second-mind-mcp` enforces cache stability by design:
 - Digests (`second-mind-digest`) use **day-bucketed `YYYY-MM-DD` dates** and deterministic tie-breakers so same-day builds are **byte-identical**.
 - Hook injectors (`second_mind.hooks`) scrub wall-clock times and relative ages and place per-session reminders strictly at the **tail** of injected context.
-- Privacy-safe, fail-open telemetry (`sm-recall-telemetry.v1`) records payload SHA-256 hashes, approximate token counts, fact IDs, and 12-char query SHA-256 fingerprints — **never** raw query text, fact content, or secrets — so `second-mind-roi` can measure prefix determinism rate and recall overlap locally.
+- Privacy-safe, fail-open telemetry (`sm-recall-telemetry.v1`) records payload SHA-256 hashes, approximate token counts, fact IDs, and 12-char query SHA-256 fingerprints, **never** raw query text, fact content, or secrets, so `second-mind-roi` can measure prefix determinism rate and recall overlap locally.
 
 ---
 
@@ -167,6 +175,14 @@ Injecting timestamps like `2026-10-27T14:22:09Z` or relative ages like `5m ago` 
 - **Redact before storage**: Every transcript line and `sm-note` capture passes through 21 ordered secret & PII redaction rules (PEM/PGP private keys, Anthropic/OpenAI/AWS/GitHub/Slack/Google keys, JWTs, Bearer headers, connection-string passwords, generic secret assignments, emails, US phones, US street addresses) *before* blob capping or SQLite insertion.
 - **Self-ingestion protection**: Distiller subprocesses run in an isolated `.distill-cwd` directory and are double-guarded by directory + opening-prompt checks so distillation transcripts never feed back into memory.
 - **Deterministic resolution**: LLMs only propose candidate extractions. Deduplication, supersession, open-loop closure, expiry, and contradiction auditing are 100% deterministic SQL/Python.
+
+---
+
+## Directory Listings
+
+- **Glama:** [glama.ai/mcp/servers/CaskeyCoding/second-mind-mcp](https://glama.ai/mcp/servers/CaskeyCoding/second-mind-mcp) - browse the five read-only tool schemas, check the server quality score, or test tool introspection online with [MCP Inspector](https://glama.ai/mcp/inspector).
+- **TensorBlock MCP Index:** [tensorblock.co/mcp/servers/github-caskeycoding-second-mind-mcp-95e4e97f](https://www.tensorblock.co/mcp/servers/github-caskeycoding-second-mind-mcp-95e4e97f) - indexed package metadata and install reference.
+- **Documentation & Guide:** [caskeycoding.com/mcp](https://caskeycoding.com/mcp) and [caskeycoding.com/guides/solo-fleet](https://caskeycoding.com/guides/solo-fleet).
 
 ---
 
@@ -181,4 +197,4 @@ pytest
 
 ## License
 
-MIT License — Copyright (c) 2026 Eric Caskey. See [LICENSE](LICENSE).
+MIT License - Copyright (c) 2026 Eric Caskey. See [LICENSE](LICENSE).
